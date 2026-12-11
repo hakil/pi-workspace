@@ -12,7 +12,7 @@ import {
   withProjectLock,
 } from "../src/lease/project-lock.ts";
 
-const PROJECT = "caidailian";
+const PROJECT = "demo";
 
 let dir: string;
 

@@ -146,12 +146,12 @@ describe("runConfigCommand - 编辑", () => {
     const { deps } = scripted2({
       cwd: root,
       selects: ["排除某个仓库", "完成"],
-      inputs: ["project-bj-fuhuagongyinglian-dataapi"],
+      inputs: ["vendor-data-api"],
     });
     await runConfigCommand(deps);
     const config = readWorkspaceConfig(file);
     assert.deepEqual(config.repositories, [
-      { id: "project-bj-fuhuagongyinglian-dataapi", exclude: true },
+      { id: "vendor-data-api", exclude: true },
     ]);
   });
 

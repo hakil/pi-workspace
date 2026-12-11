@@ -157,12 +157,12 @@ describe("resolveRepositories", () => {
   });
 
   it("id 可以与目录名不同（path 显式指定）", async () => {
-    const root = await makeSource("res-alias", [{ dir: "caidailian-risk", repo: true }]);
-    const config = makeWorkspaceConfig({ projectRoot: root, repositories: [{ id: "risk", path: "caidailian-risk" }] });
+    const root = await makeSource("res-alias", [{ dir: "service-a", repo: true }]);
+    const config = makeWorkspaceConfig({ projectRoot: root, repositories: [{ id: "risk", path: "service-a" }] });
     const repos = await resolveRepositories(nodeExec, config);
     assert.deepEqual(
       repos.filter((repo) => repo.path !== ".").map((repo) => [repo.id, repo.path]),
-      [["risk", "caidailian-risk"]],
+      [["risk", "service-a"]],
     );
   });
 

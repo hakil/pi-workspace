@@ -68,8 +68,8 @@ Write `repositories` only for exceptions:
   "defaults": { "baseRef": "HEAD", "integrationRef": "dev" },
   "repositories": [
     { "id": "root", "path": "." },
-    { "id": "project-bj-dataapi", "exclude": true },
-    { "id": "material", "path": "caidailian-material", "integrationRef": null, "baseRef": "v2.0.0" }
+    { "id": "vendor-data-api", "exclude": true },
+    { "id": "material", "path": "service-c", "integrationRef": null, "baseRef": "v2.0.0" }
   ]
 }
 ```
@@ -98,7 +98,7 @@ shows the repository id next to its directory when the two differ — repository
 With `--repos` you skip the questions entirely, which is what scripts and repeat runs want:
 
 ```bash
-/workspace create 需求A --repos caidailian-risk,caidailian-loan
+/workspace create 需求A --repos service-a,service-b
 ```
 
 The root repository is always included; an empty selection means root only.
@@ -146,7 +146,7 @@ there. Any Maven build inside a workspace must skip it:
 Without the flag the build fails with `Could not get HEAD Ref ... dotGitDirectory=<...>/
 .git/worktrees/<name>`. The aggregator profile also needs every module directory present, so a
 workspace that contains only some repositories cannot run `-P module` — build the single module
-instead (`-f caidailian-risk/pom.xml`).
+instead (`-f service-a/pom.xml`).
 
 Build artefacts are ignored files (`target/`, `.mvn/wrapper/maven-wrapper.jar`). `abandon`
 checks ignored files as well, because removing a worktree deletes them. Build output is

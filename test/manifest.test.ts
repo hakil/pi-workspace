@@ -19,14 +19,14 @@ import {
 const SHA_A = "a".repeat(40);
 const SHA_B = "b".repeat(40);
 const SESSION = "01a2401a-8107-7530-9c3e-6710d8917e08";
-const SOURCE = resolve("D:/projects/caidailian-dependencies");
+const SOURCE = resolve("demo-project");
 const WORKSPACE = join(SOURCE, ".pi", "workspaces", SESSION);
 
 function readyManifest(): WorkspaceManifest {
   return {
     version: 1,
     id: SESSION,
-    projectId: "caidailian",
+    projectId: "demo",
     label: "需求 A",
     phase: "ready",
     workspaceRoot: WORKSPACE,
@@ -45,8 +45,8 @@ function readyManifest(): WorkspaceManifest {
       },
       {
         id: "risk",
-        source: join(SOURCE, "caidailian-risk"),
-        path: "caidailian-risk",
+        source: join(SOURCE, "service-a"),
+        path: "service-a",
         baseCommit: SHA_B,
         integrationRef: "refs/heads/dev",
         branch: `pi/ws/${SESSION}`,
@@ -156,8 +156,8 @@ describe("parseManifest", () => {
       kind: "add-repo",
       repository: {
         id: "loan",
-        source: join(SOURCE, "caidailian-loan"),
-        path: "caidailian-loan",
+        source: join(SOURCE, "service-b"),
+        path: "service-b",
         baseCommit: SHA_B,
         integrationRef: null,
         branch: `pi/ws/${SESSION}`,

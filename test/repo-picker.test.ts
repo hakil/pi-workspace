@@ -4,10 +4,10 @@ import { describe, it } from "node:test";
 import { RepoPickerComponent, RepoPickerState, type RepoPickItem } from "../src/commands/repo-picker.ts";
 
 const ITEMS: RepoPickItem[] = [
-  { id: "caidailian-risk", path: "caidailian-risk" },
-  { id: "caidailian-admin-cmd-parent", path: "caidailian-admin-bom" },
-  { id: "caidailian-loan", path: "caidailian-loan" },
-  { id: "project-bj-fuhuagongyinglian-dataapi", path: "hry_application_fuhua" },
+  { id: "service-a", path: "service-a" },
+  { id: "service-admin", path: "admin-bom" },
+  { id: "service-b", path: "service-b" },
+  { id: "vendor-data-api", path: "vendor_repo" },
 ];
 
 const UP = "\x1b[A";
@@ -25,7 +25,7 @@ describe("RepoPickerState 选择", () => {
   it("空格切换当前项", () => {
     const state = new RepoPickerState(ITEMS);
     state.handleKey(" ");
-    assert.deepEqual(state.selectedIds, ["caidailian-risk"]);
+    assert.deepEqual(state.selectedIds, ["service-a"]);
     state.handleKey(" ");
     assert.deepEqual(state.selectedIds, []);
   });
@@ -33,13 +33,13 @@ describe("RepoPickerState 选择", () => {
   it("j/k 与方向键都能移动", () => {
     const state = new RepoPickerState(ITEMS);
     state.handleKey("j");
-    assert.equal(state.current?.id, "caidailian-admin-cmd-parent");
+    assert.equal(state.current?.id, "service-admin");
     state.handleKey(DOWN);
-    assert.equal(state.current?.id, "caidailian-loan");
+    assert.equal(state.current?.id, "service-b");
     state.handleKey("k");
-    assert.equal(state.current?.id, "caidailian-admin-cmd-parent");
+    assert.equal(state.current?.id, "service-admin");
     state.handleKey(UP);
-    assert.equal(state.current?.id, "caidailian-risk");
+    assert.equal(state.current?.id, "service-a");
   });
 
   it("光标不越界", () => {
@@ -66,12 +66,12 @@ describe("RepoPickerState 选择", () => {
     state.handleKey("k");
     state.handleKey("k");
     state.handleKey(" ");
-    assert.deepEqual(state.selectedIds, ["caidailian-risk", "caidailian-loan"]);
+    assert.deepEqual(state.selectedIds, ["service-a", "service-b"]);
   });
 
   it("预选生效，且忽略不存在的 id", () => {
-    const state = new RepoPickerState(ITEMS, ["caidailian-loan", "nope"]);
-    assert.deepEqual(state.selectedIds, ["caidailian-loan"]);
+    const state = new RepoPickerState(ITEMS, ["service-b", "nope"]);
+    assert.deepEqual(state.selectedIds, ["service-b"]);
   });
 });
 
@@ -107,25 +107,25 @@ describe("RepoPickerState 渲染", () => {
   it("id 与目录名不同时一并显示", () => {
     const state = new RepoPickerState(ITEMS);
     const lines = state.renderLines(80);
-    const adminLine = lines.find((line) => line.includes("caidailian-admin-cmd-parent"));
+    const adminLine = lines.find((line) => line.includes("service-admin"));
     assert.ok(adminLine, "应显示 git 名");
-    assert.match(adminLine!, /caidailian-admin-bom/, "应同时显示目录名");
+    assert.match(adminLine!, /admin-bom/, "应同时显示目录名");
   });
 
   it("id 与目录名相同时不重复显示", () => {
     const state = new RepoPickerState(ITEMS);
     const lines = state.renderLines(80);
-    const riskLine = lines.find((line) => line.includes("caidailian-risk"));
+    const riskLine = lines.find((line) => line.includes("service-a"));
     assert.ok(riskLine);
     assert.doesNotMatch(riskLine!, /\(=/, "相同就不该再写一遍");
   });
 
   it("超长 id 被截断", () => {
-    const longId = `project-bj-fuhuagongyinglian-dataapi-${'x'.repeat(12)}`;
-    const state = new RepoPickerState([{ id: longId, path: "hry_very_long_dir" }, ...ITEMS]);
+    const longId = `vendor-data-api-${"x".repeat(30)}`;
+    const state = new RepoPickerState([{ id: longId, path: "a-very-long-directory-name" }, ...ITEMS]);
     const lines = state.renderLines(80);
     // 第一行就是超长 id（光标所在项）
-    const longLine = lines.find((line) => line.includes("project-bj"));
+    const longLine = lines.find((line) => line.includes("vendor-data-api"));
     assert.ok(longLine);
     assert.ok(longLine!.includes("…"), "应截断而不是撑破布局");
     assert.ok(!longLine!.includes(longId), "完整 id 不应原样出现");
@@ -135,8 +135,8 @@ describe("RepoPickerState 渲染", () => {
     const state = new RepoPickerState(ITEMS);
     state.handleKey(" ");
     const lines = state.renderLines(80);
-    assert.ok(lines.some((line) => line.includes("[x] caidailian-risk")));
-    assert.ok(lines.some((line) => line.includes("[ ] caidailian-loan")));
+    assert.ok(lines.some((line) => line.includes("[x] service-a")));
+    assert.ok(lines.some((line) => line.includes("[ ] service-b")));
   });
 
   it("计数行提示已选数量", () => {
@@ -178,11 +178,11 @@ describe("RepoPickerComponent", () => {
     const { component, results } = mount();
     component.handleInput(" ");
     component.handleInput(ENTER);
-    assert.deepEqual(results, [["caidailian-risk"]]);
+    assert.deepEqual(results, [["service-a"]]);
   });
 
   it("Esc 交出 undefined", () => {
-    const { component, results } = mount(["caidailian-risk"]);
+    const { component, results } = mount(["service-a"]);
     component.handleInput(ESC);
     assert.deepEqual(results, [undefined]);
   });

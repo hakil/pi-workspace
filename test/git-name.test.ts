@@ -25,13 +25,13 @@ async function repoWithRemote(name: string, url: string): Promise<string> {
 
 describe("readGitRepoName", () => {
   it("https URL 取最后一段并去掉 .git", async () => {
-    const repo = await repoWithRemote("rn-https", "https://git.example.com/javaers/caidailian-risk.git");
-    assert.equal(await readGitRepoName(nodeExec, repo), "caidailian-risk");
+    const repo = await repoWithRemote("rn-https", "https://git.example.com/org/service-a.git");
+    assert.equal(await readGitRepoName(nodeExec, repo), "service-a");
   });
 
   it("ssh URL 同样处理", async () => {
-    const repo = await repoWithRemote("rn-ssh", "git@github.com:hakil/caidailian-material.git");
-    assert.equal(await readGitRepoName(nodeExec, repo), "caidailian-material");
+    const repo = await repoWithRemote("rn-ssh", "git@github.com:example-user/service-c.git");
+    assert.equal(await readGitRepoName(nodeExec, repo), "service-c");
   });
 
   it("无 .git 后缀也能解析", async () => {
@@ -42,11 +42,11 @@ describe("readGitRepoName", () => {
   it("git 名与目录名不一致时以 git 名为准", async () => {
     const repo = await repoWithRemote(
       "rn-mismatch",
-      "https://git.example.com/acuwitchain/project-bj-fuhuagongyinglian-dataapi.git",
+      "https://git.example.com/org/vendor-data-api.git",
     );
     assert.equal(
       await readGitRepoName(nodeExec, repo),
-      "project-bj-fuhuagongyinglian-dataapi",
+      "vendor-data-api",
     );
   });
 

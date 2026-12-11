@@ -23,7 +23,7 @@ afterEach(() => {
   rmSync(dir, { recursive: true, force: true });
 });
 
-const ROOT = "D:/projects/demo";
+const ROOT = resolve("demo-project");
 
 function codeOf(fn: () => unknown): string {
   try {

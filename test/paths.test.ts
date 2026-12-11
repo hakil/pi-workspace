@@ -26,7 +26,7 @@ function codeOf(fn: () => unknown): string {
 
 describe("workspaceRootFor", () => {
   it("按固定规则推导，默认 .pi", () => {
-    const root = join("D:", "projects", "caidailian-dependencies");
+    const root = join("demo", "project");
     assert.equal(
       workspaceRootFor(root, "01a2401a-8107-7530"),
       join(root, ".pi", "workspaces", "01a2401a-8107-7530"),
@@ -73,8 +73,8 @@ describe("normalizeRepoPath", () => {
   });
 
   it("统一分隔符并去掉尾部斜杠", () => {
-    assert.equal(normalizeRepoPath("caidailian-risk\\", "risk"), "caidailian-risk");
-    assert.equal(normalizeRepoPath("./caidailian-risk/", "risk"), "caidailian-risk");
+    assert.equal(normalizeRepoPath("service-a\\", "risk"), "service-a");
+    assert.equal(normalizeRepoPath("./service-a/", "risk"), "service-a");
   });
 
   it("保留多级相对路径", () => {
@@ -119,18 +119,18 @@ describe("validateRepoLayout", () => {
   it("接受 root + 平级仓库", () => {
     const result = validateRepoLayout([
       { id: "root", path: "." },
-      { id: "risk", path: "caidailian-risk" },
-      { id: "loan", path: "caidailian-loan" },
+      { id: "risk", path: "service-a" },
+      { id: "loan", path: "service-b" },
     ]);
     assert.deepEqual(result, [
       { id: "root", path: "." },
-      { id: "risk", path: "caidailian-risk" },
-      { id: "loan", path: "caidailian-loan" },
+      { id: "risk", path: "service-a" },
+      { id: "loan", path: "service-b" },
     ]);
   });
 
   it("允许省略 root", () => {
-    const result = validateRepoLayout([{ id: "risk", path: "caidailian-risk" }]);
+    const result = validateRepoLayout([{ id: "risk", path: "service-a" }]);
     assert.equal(result.length, 1);
   });
 
