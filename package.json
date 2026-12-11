@@ -1,0 +1,47 @@
+{
+  "name": "pi-workspace",
+  "version": "0.4.2",
+  "description": "Per-session multi-repository workspaces for Pi: isolated git worktrees, one session at a time",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "git",
+    "worktree",
+    "monorepo",
+    "workspace"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "files": [
+    "src",
+    "CHANGELOG.md",
+    "README.md"
+  ],
+  "pi": {
+    "extensions": [
+      "./src/index.ts"
+    ]
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "peerDependenciesMeta": {
+    "@earendil-works/pi-coding-agent": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@earendil-works/pi-coding-agent": "^1.9.0",
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "test": "node --test test/",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run typecheck && npm test",
+    "pack:check": "npm pack --dry-run"
+  }
+}
